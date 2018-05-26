@@ -1,9 +1,8 @@
 ## Get Started
-
 There are multiple ways of using Logging'JS, and different types of Notifiers (_explained below_).  
 You can log to the **console**, to a **file**, to a **remote service** or you can create your own **Notifier**.
 
-But let's start simple, requiring the library:
+But let's start simple, **requiring the library**:
 ```js
 const logging = require('loggin-js');
 
@@ -11,19 +10,38 @@ const logging = require('loggin-js');
 const { Severity } = logging;
 ```
 
-Now let's create a logger, the simpler way, using the `getLogger` helper function:
+Now let's **create a logger**, the simpler way, using the `getLogger` helper function:
 ```js
 const logger = logging.getLogger({
-  level: Severity.DEBUG,
-  color: true
+  level: Severity.DEBUG
 });
 ```
+* We set the level to **DEBUG** wich will output all logs.
+* In this case as we havent specified any special options in the `getLogger` function it will return a [ConsoleLogger](/nombrekeff/logging-js/wiki/ConsoleLogger) instance, wich will log the output to the console.
+
+We can also set the level and other properties after creating the logger:
+```js
+logger.setLevel(Severity.DEBUG);
+logger.setColor(true);
+```
+
+#### Lets log some stuff
+```js
+logger.info('Logging some info log');
+logger.error('Logging some error log');
+```
+* The above will output something similar to:
+```sass
+[2018-27-5 18:00:45] - root - INFO - Logging some info log
+[2018-27-5 18:00:46] - root - ERROR - Logging some error log
+```
+
+***
 
 
 
 
-
-### Usage
+<!--### Usage
 * Using in node
 ```js
 // Require the logging library
@@ -95,4 +113,4 @@ Logs to some remote service.
 * .alert(message: `string`, data: `any`, channel: `string`) | Severity.ALERT
 * .emergency(message: `string`, data: `any`, channel: `string`) | Severity.EMERGENCY
 * .error(message: `string`, data: `any`, channel: `string`) | Severity.ERROR
-* .info(message: `string`, data: `any`, channel: `string`) | Severity.INFO -->
+* .info(message: `string`, data: `any`, channel: `string`) | Severity.INFO -->-->
