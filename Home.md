@@ -7,19 +7,19 @@ Loggin'JS is a little customizable library for logging, similar to the [one used
 [![CircleCI](https://img.shields.io/circleci/project/github/nombrekeff/logging-js.svg)](https://www.npmjs.com/package/loggin-js)
 
 ### References
-* [Get started](/Get-Started)
-* [Basic Usage](/Basic-Usage)
+* [Get started](/nombrekeff/logging-js/wiki/Get-Started)
+* [Basic Usage](/nombrekeff/logging-js/wiki/Basic-Usage)
 
 ### Class Definitions
-* [Log](/Log.md)
-* [Logger](/Logger.md)
-* [Notifier](/Notifier.md)s
-* [Severity](/docs/Severity.md)
-* [Formatter](/docs/Formatter.md)
-* [Pipe](/docs/Pipe.md)
+* [Log](/nombrekeff/logging-js/wiki/Log.md)
+* [Logger](/nombrekeff/logging-js/wiki/Logger.md)
+* [Notifier](/nombrekeff/logging-js/wiki/Notifier.md)s
+* [Severity](/nombrekeff/logging-js/wiki/Severity.md)
+* [Formatter](/nombrekeff/logging-js/wiki/Formatter.md)
+* [Pipe](/nombrekeff/logging-js/wiki/Pipe.md)
 
 ### Examples
-* [Examples](/docs/Examples.md)
+* [Examples](/nombrekeff/logging-js/wiki/Examples.md)
 
 
 ### Installing
