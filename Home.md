@@ -1,1 +1,103 @@
-Welcome to the logging-js wiki!
+## Welcome to the Loggin' JS wiki!
+Loggin'JS is a little customizable library for logging, similar to the [one used in python](https://docs.python.org/2/library/logging.html) made for NodeJS.
+
+> Based on standard RFC3164
+
+[![npm version](https://badge.fury.io/js/loggin-js.svg)](https://badge.fury.io/js/loggin-js)
+[![CircleCI](https://img.shields.io/circleci/project/github/nombrekeff/logging-js.svg)](https://www.npmjs.com/package/loggin-js)
+
+### References
+* [Get started](/Get-Started)
+* [Basic Usage](/Basic-Usage)
+
+### Class Definitions
+* [Log](/Log.md)
+* [Logger](/Logger.md)
+* [Notifier](/Notifier.md)s
+* [Severity](/docs/Severity.md)
+* [Formatter](/docs/Formatter.md)
+* [Pipe](/docs/Pipe.md)
+
+### Examples
+* [Examples](/docs/Examples.md)
+
+
+### Installing
+* Install with npm
+```bash
+npm install loggin-js --save
+```
+
+### Usage
+* Using in node
+```js
+// Require the logging library
+const logging = require('loggin-js');
+```
+
+### Basic-Usage
+##### Basic Example
+```js
+// Require the logging library
+const logging = require('loggin-js');
+
+// Shortcuts
+const { Severity } = logging;
+
+// Get a logger with DEBUG severity. 
+// Severity DEBUG will output any severity.
+const logger = logging.getLogger({
+  level: Severity.DEBUG,
+  color: true
+});
+
+// Does the same as passing into settings, as done above
+logger.setLevel(Severity.DEBUG);
+logger.setColor(true);
+
+
+// Available predefined log levels
+logger.info('info', { user: 'pedro', id: 10 });
+logger.error('error');
+logger.warning('warning');
+logger.alert('alert');
+logger.emergency('emergency');
+logger.critical('critical');
+logger.debug('debug');
+logger.notice(['notice', 'notice']);
+
+
+// If enabled set to false logs will not be output
+logger.setEnabled(false);
+```
+In the above example we create a new logger with a severity of DEBUG, and we set color to true.  
+This means it will output any log to the console as DEBUG englobes all other severities
+
+We create it making use of the `logging.getLogger(options?)` method that creates a logger based on the options.  
+_There are other ways of creating a Logger as described in the examples and docs_
+
+
+
+
+
+<!-- ### Loggers
+#### ConsoleLogger
+Logs to the console.
+* Extends from [Logger](#Logger)
+
+#### FileLogger
+Logs to one or more files, depending on configuration.
+* Extends from [Logger](#Logger)
+
+#### RemoteLogger
+Logs to some remote service.
+* Extends from [Logger](#Logger)
+
+#### Logger
+* .log(message: `string`, data: `any`, severity: [`Severity`](#Severity), channel: `string`)
+* .debug(message: `string`, data: `any`, channel: `string`) | Severity.DEBUG
+* .warning(message: `string`, data: `any`, channel: `string`) | Severity.WARNING
+* .alert(message: `string`, data: `any`, channel: `string`) | Severity.ALERT
+* .emergency(message: `string`, data: `any`, channel: `string`) | Severity.EMERGENCY
+* .error(message: `string`, data: `any`, channel: `string`) | Severity.ERROR
+* .info(message: `string`, data: `any`, channel: `string`) | Severity.INFO -->
