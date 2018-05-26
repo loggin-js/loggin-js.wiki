@@ -1,1 +1,98 @@
 ## Get Started
+
+There are multiple ways of using Logging'JS, and different types of Notifiers (_explained below_).  
+You can log to the **console**, to a **file**, to a **remote service** or you can create your own **Notifier**.
+
+But let's start simple, requiring the library:
+```js
+const logging = require('loggin-js');
+
+// Setup shortcuts
+const { Severity } = logging;
+```
+
+Now let's create a logger, the simpler way, using the `getLogger` helper function:
+```js
+const logger = logging.getLogger({
+  level: Severity.DEBUG,
+  color: true
+});
+```
+
+
+
+
+
+### Usage
+* Using in node
+```js
+// Require the logging library
+const logging = require('loggin-js');
+```
+
+### Basic-Usage
+##### Basic Example
+```js
+// Require the logging library
+const logging = require('loggin-js');
+
+// Shortcuts
+const { Severity } = logging;
+
+// Get a logger with DEBUG severity. 
+// Severity DEBUG will output any severity.
+const logger = logging.getLogger({
+  level: Severity.DEBUG,
+  color: true
+});
+
+// Does the same as passing into settings, as done above
+logger.setLevel(Severity.DEBUG);
+logger.setColor(true);
+
+
+// Available predefined log levels
+logger.info('info', { user: 'pedro', id: 10 });
+logger.error('error');
+logger.warning('warning');
+logger.alert('alert');
+logger.emergency('emergency');
+logger.critical('critical');
+logger.debug('debug');
+logger.notice(['notice', 'notice']);
+
+
+// If enabled set to false logs will not be output
+logger.setEnabled(false);
+```
+In the above example we create a new logger with a severity of DEBUG, and we set color to true.  
+This means it will output any log to the console as DEBUG englobes all other severities
+
+We create it making use of the `logging.getLogger(options?)` method that creates a logger based on the options.  
+_There are other ways of creating a Logger as described in the examples and docs_
+
+
+
+
+
+<!-- ### Loggers
+#### ConsoleLogger
+Logs to the console.
+* Extends from [Logger](#Logger)
+
+#### FileLogger
+Logs to one or more files, depending on configuration.
+* Extends from [Logger](#Logger)
+
+#### RemoteLogger
+Logs to some remote service.
+* Extends from [Logger](#Logger)
+
+#### Logger
+* .log(message: `string`, data: `any`, severity: [`Severity`](#Severity), channel: `string`)
+* .debug(message: `string`, data: `any`, channel: `string`) | Severity.DEBUG
+* .warning(message: `string`, data: `any`, channel: `string`) | Severity.WARNING
+* .alert(message: `string`, data: `any`, channel: `string`) | Severity.ALERT
+* .emergency(message: `string`, data: `any`, channel: `string`) | Severity.EMERGENCY
+* .error(message: `string`, data: `any`, channel: `string`) | Severity.ERROR
+* .info(message: `string`, data: `any`, channel: `string`) | Severity.INFO -->
