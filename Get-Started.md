@@ -4,7 +4,7 @@ You can log to the **console**, to a **file**, to a **remote service** or you ca
 
 But let's start simple, **requiring the library**:
 ```js
-const logging = require('loggin-js');
+const logging = require('logging-js');
 
 // Setup shortcuts
 const { Severity } = logging;
