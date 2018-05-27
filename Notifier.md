@@ -14,12 +14,8 @@ Its in charge of formating the log through a [Formatter](/Formatter) and process
   * setColor(`val:boolean`): `self`
   * notify(`log:Log`): `self`
 
-##### Static Constants - Instances of `Logging.Severity`
-* `Logging.Severity.EMERGENCY`
-* `Logging.Severity.ALERT`
-* `Logging.Severity.CRITICAL`
-* `Logging.Severity.ERROR`
-* `Logging.Severity.WARNING`
-* `Logging.Severity.NOTICE`
-* `Logging.Severity.INFO`
-* `Logging.Severity.DEBUG`
+##### Available Premade Notifiers
+* [ConsoleNotifier](ConsoleNotifier)
+* [FileNotifier](FileNotifier)
+* [RemoteNotifer](RemoteNotifer)
+
