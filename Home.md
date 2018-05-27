@@ -32,14 +32,14 @@ npm install loggin-js --save
 * Using in node
 ```js
 // Require the logging library
-const logging = require('loggin-js');
+const logging = require('logging-js');
 ```
 
 ### Basic-Usage
 ##### Basic Example
 ```js
 // Require the logging library
-const logging = require('loggin-js');
+const logging = require('logging-js');
 
 // Shortcuts
 const { Severity } = logging;
