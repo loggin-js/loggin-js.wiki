@@ -11,12 +11,12 @@ Loggin'JS is a little customizable library for logging, similar to the [one used
 * [Basic Usage](/nombrekeff/logging-js/wiki/Basic-Usage)
 
 ### Class Definitions
-* [Log](/nombrekeff/logging-js/wiki/Log.md)
-* [Logger](/nombrekeff/logging-js/wiki/Logger.md)
-* [Notifier](/nombrekeff/logging-js/wiki/Notifier.md)s
-* [Severity](/nombrekeff/logging-js/wiki/Severity.md)
-* [Formatter](/nombrekeff/logging-js/wiki/Formatter.md)
-* [Pipe](/nombrekeff/logging-js/wiki/Pipe.md)
+* [Log](/nombrekeff/logging-js/wiki/Log)
+* [Logger](/nombrekeff/logging-js/wiki/Logger)
+* [Notifier](/nombrekeff/logging-js/wiki/Notifier)
+* [Severity](/nombrekeff/logging-js/wiki/Severityd)
+* [Formatter](/nombrekeff/logging-js/wiki/Formatter)
+* [Pipe](/nombrekeff/logging-js/wiki/Pipe)
 
 ### Examples
 * [Examples](/nombrekeff/logging-js/wiki/Examples.md)
