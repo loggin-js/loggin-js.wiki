@@ -1,5 +1,5 @@
 ## Get Started
-There are multiple ways of using Logging'JS, and different types of Notifiers (_explained below_).  
+There are multiple ways of using Logging'JS, and different types of [Notifiers](/nombrekeff/logging-js/wiki/Notifiers).  
 You can log to the **console**, to a **file**, to a **remote service** or you can create your own **Notifier**.
 
 But let's start simple, **requiring the library**:
