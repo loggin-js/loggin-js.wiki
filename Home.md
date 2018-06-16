@@ -4,8 +4,11 @@ Loggin'JS is a little customizable library for logging, similar to the [one used
 > Based on standard RFC3164
 
 [![npm version](https://badge.fury.io/js/loggin-js.svg)](https://badge.fury.io/js/loggin-js)
+[![npm](https://img.shields.io/npm/dm/loggin-js.svg?colorB=blue)](https://www.npmjs.com/package/loggin-js)
+
 [![CircleCI](https://img.shields.io/circleci/project/github/nombrekeff/loggin-js.svg)](https://www.npmjs.com/package/loggin-js)
-[![npm](https://img.shields.io/npm/l/loggin-js.svg?colorB=3997db)](https://www.npmjs.com/package/loggin-js)
+[![David](https://img.shields.io/david/nombrekeff/loggin-js.svg)](https://david-dm.org/nombrekeff/loggin-js?view=tree)
+[![Maintainability](https://api.codeclimate.com/v1/badges/bef29a84728f23c52c21/maintainability)](https://codeclimate.com/github/nombrekeff/loggin-js/maintainability)
 
 ### References
 * [Get started](/nombrekeff/logging-js/wiki/Get-Started)
