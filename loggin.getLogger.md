@@ -17,5 +17,5 @@ Options for remote, if any of this is passed the logger returned will be a [Remo
 * `host:string` - host to post to
 
 Options for file logger, if any of this is passed the logger returned will be a [FileLogger](https://github.com/nombrekeff/loggin-js/wiki/FileLogger):
- * `filepath: string` - deprecated 
+ * `filepath: string` - If filepath is passed it will pipe `option.level` logs to that file
  * `pipes: string[]` - An array of [Pipes](https://github.com/nombrekeff/loggin-js/wiki/Pipe)
