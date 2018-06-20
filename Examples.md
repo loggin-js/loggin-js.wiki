@@ -6,5 +6,5 @@ A list of some usage examples
 * [Only log one severity](/nombrekeff/logging-js/blob/master/examples/log-info.js)
 * [Logging to a file](/nombrekeff/logging-js/blob/master/examples/file-logging.js)
 * [Logging Remotely](/nombrekeff/logging-js/blob/master/examples/remote-logger.js)
-* [Custom Logger](/nombrekeff/logging-js/blob/master/examples/custom-logger.js)
+* [Custom Logger](/nombrekeff/logging-js/blob/master/examples/custom-logger)
 
