@@ -1,7 +1,8 @@
 ## Documentation for Logger
 <!-- ##### A set of premade Loggers -->
 
-The class in charge of managing the [severities](/nombrekeff/logging-js/wiki/Severity) and sending the logs to the [notifiers](/nombrekeff/logging-js/wiki/Notifier). They all extend from the **Logger** class available at: `Logging.Loggers.Logger`.
+The class in charge of managing the [severities](/nombrekeff/logging-js/wiki/Severity) and sending the logs to the [notifiers](/nombrekeff/logging-js/wiki/Notifier).  
+Also there are a set of existing loggert, they all extend from the **Logger** class, and are available from: `Logging.Loggers.Logger`.
 
 ### Logging.Loggers.Logger
 ##### Signature
