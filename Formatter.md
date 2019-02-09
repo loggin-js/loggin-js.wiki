@@ -1,6 +1,6 @@
 This document will try to explain how the formatting works inside of **Loggin'JS**.
 
-Internally **loggin-js** uses [strif](https://github.com/nombrekeff/strif) for template procesing, check it out for more details on how to create [your own templates][docs:formatting].  
+Internally **loggin-js** uses [strif](https://github.com/nombrekeff/strif) for template procesing, check it out for more details.  
 
 ### Normal Usage Example  
 Create a formatter using the 'formatter' helper function, you can pass in a string representing a premade formatter:
