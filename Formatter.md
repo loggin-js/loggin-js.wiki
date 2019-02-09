@@ -21,9 +21,7 @@ Additionaly you can pass in a [`strif.Template`](https://github.com/nombrekeff/s
 const strif = require('strif');
 let template = new strif.Template('', {});
 
-logger.formatter(
-  loggin.formatter(template)
-);
+logger.formatter(template);
 
 logger.debug('A cool message');
 ```
