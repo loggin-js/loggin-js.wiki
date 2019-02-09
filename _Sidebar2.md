@@ -1,7 +1,4 @@
 ## `v1.x Wiki`
-### References
-* [Get Started](/nombrekeff/logging-js/wiki/Get-Started)
-* [Basic Usage](/nombrekeff/logging-js/wiki/Basic-Usage)
 
 ### Classes
 * [Log](/nombrekeff/logging-js/wiki/Log)
