@@ -9,10 +9,10 @@
 * [Pipe](/nombrekeff/logging-js/wiki/Pipe)
 
 ### Helpers
-* [`.logger`]()
-* [`.formatter`]()
-* [`.notifier`]()
-* [`.severity`]()
+* [`.logger`](/nombrekeff/logging-js/wiki/Helper-.logger)
+* [`.formatter`](/nombrekeff/logging-js/wiki/Helper-.formatter)
+* [`.notifier`](/nombrekeff/logging-js/wiki/Helper-.notifier)
+* [`.severity`](/nombrekeff/logging-js/wiki/Helper-.severity)
 
 ### Premades
 * [loggers]()
