@@ -1,107 +1,66 @@
-## Welcome to the Loggin' JS wiki!
-Loggin'JS is a little customizable library for logging, similar to the [one used in python](https://docs.python.org/2/library/logging.html) made for NodeJS.
-
-> Based on standard RFC3164
-
-[![npm version](https://badge.fury.io/js/loggin-js.svg)](https://badge.fury.io/js/loggin-js)
-[![npm](https://img.shields.io/npm/dm/loggin-js.svg?colorB=blue)](https://www.npmjs.com/package/loggin-js)
-
-[![CircleCI](https://img.shields.io/circleci/project/github/nombrekeff/loggin-js.svg)](https://www.npmjs.com/package/loggin-js)
-[![David](https://img.shields.io/david/nombrekeff/loggin-js.svg)](https://david-dm.org/nombrekeff/loggin-js?view=tree)
-[![Maintainability](https://api.codeclimate.com/v1/badges/bef29a84728f23c52c21/maintainability)](https://codeclimate.com/github/nombrekeff/loggin-js/maintainability)
-
-### References
-* [Get started](/nombrekeff/logging-js/wiki/Get-Started)
-* [Basic Usage](/nombrekeff/logging-js/wiki/Basic-Usage)
-
-### Class Definitions
-* [Log](/nombrekeff/logging-js/wiki/Log)
-* [Logger](/nombrekeff/logging-js/wiki/Logger)
-* [Notifier](/nombrekeff/logging-js/wiki/Notifier)
-* [Severity](/nombrekeff/logging-js/wiki/Severity)
-* [Formatter](/nombrekeff/logging-js/wiki/Formatter)
-* [Pipe](/nombrekeff/logging-js/wiki/Pipe)
-
-### Examples
-* [Examples](/nombrekeff/logging-js/wiki/Examples)
 
 
-### Installing
-* Install with npm
-```bash
-npm install loggin-js --save
-```
+<!-- Links -->
+[npm-image]: https://img.shields.io/npm/v/loggin-js.svg?style=flat-square
+[npm-url]: https://npmjs.org/package/loggin-js
 
-### Usage
-* Using in node
-```js
-// Require the logging library
-const logging = require('loggin-js');
-```
+[travis-image]: https://img.shields.io/travis/nombrekeff/loggin-js.svg?style=flat-square
+[travis-url]: https://travis-ci.org/nombrekeff/loggin-js
 
-### Basic-Usage
-##### Basic Example
-```js
-// Require the logging library
-const logging = require('loggin-js');
+[code-quality-badge]: http://npm.packagequality.com/shield/loggin-js.svg?style=flat-square
+[code-quality-link]: https://packagequality.com/#?package=loggin-js
 
-// Shortcuts
-const { Severity } = logging;
+[downloads-badge]: https://img.shields.io/npm/dt/loggin-js.svg?style=flat-square
+[downloads-link]: https://www.npmjs.com/package/loggin-js
 
-// Get a logger with DEBUG severity. 
-// Severity DEBUG will output any severity.
-const logger = logging.getLogger({
-  level: Severity.DEBUG,
-  color: true
-});
+[dependencies-badge]: https://img.shields.io/david/nombrekeff/loggin-js.svg?style=flat-square
+[dependencies-link]: https://david-dm.org/nombrekeff/loggin-js?view=tree
 
-// Does the same as passing into settings, as done above
-logger.setLevel(Severity.DEBUG);
-logger.setColor(true);
+[vulnerabilities-badge]: https://snyk.io/test/npm/loggin-js/badge.svg?style=flat-square
+[vulnerabilities-link]: https://snyk.io/test/npm/loggin-js
 
+[docs:severity]: https://github.com/nombrekeff/loggin-js/wiki/Severity
+[docs:notifiers]: https://github.com/nombrekeff/loggin-js/wiki/Notifiers
+[docs:formatter]: https://github.com/nombrekeff/loggin-js/wiki/Formatter
+[docs:formatting]: https://github.com/nombrekeff/loggin-js/wiki/Formatter
+[docs:Logger]: https://github.com/nombrekeff/loggin-js/wiki/Logger
+[docs:channel]: https://github.com/nombrekeff/loggin-js/wiki/Logger#channel
+[docs:logger-options]: https://github.com/nombrekeff/loggin-js/wiki/Logger#options
+[docs:helper:logger]: https://github.com/nombrekeff/loggin-js/wiki/Helper-.logger
+[docs:helper:notifier]: https://github.com/nombrekeff/loggin-js/wiki/Helper-.notifier
+[docs:helper:formatter]: https://github.com/nombrekeff/loggin-js/wiki/Helper-.formatter
+[docs:helper:severity]: https://github.com/nombrekeff/loggin-js/wiki/Helper-.severity
+[docs:customizing]: https://github.com/nombrekeff/loggin-js/wiki/logger#customizing
+[docs:premades]: https://github.com/nombrekeff/loggin-js/wiki/premades
 
-// Available predefined log levels
-logger.info('info', { user: 'pedro', id: 10 });
-logger.error('error');
-logger.warning('warning');
-logger.alert('alert');
-logger.emergency('emergency');
-logger.critical('critical');
-logger.debug('debug');
-logger.notice(['notice', 'notice']);
+<div align="center">
 
+# Loggin'JS `v1.x Wiki` ![](https://img.shields.io/badge/PRs-welcome-green.svg) <!-- omit in toc -->
 
-// If enabled set to false logs will not be output
-logger.setEnabled(false);
-```
-In the above example we create a new logger with a severity of DEBUG, and we set color to true.  
-This means it will output any log to the console as DEBUG englobes all other severities
+<!-- ![](./.github/code-example.png) -->
 
-We create it making use of the `logging.getLogger(options?)` method that creates a logger based on the options.  
-_There are other ways of creating a Logger as described in the examples and docs_
+[![NPM version][npm-image]][npm-url]
+[![Downloads][downloads-badge]][downloads-link]
+[![Dependencies][dependencies-badge]][dependencies-link]
+[![Known Vulnerabilities][vulnerabilities-badge]][vulnerabilities-link]  
+[![CircleCI](https://circleci.com/gh/nombrekeff/loggin-js.svg?style=svg)](https://circleci.com/gh/nombrekeff/loggin-js)
+[![build status][travis-image]][travis-url]
+[![NPM quality][code-quality-badge]][code-quality-link]  
+  
+<p>
+A little customizable logger for NodeJS.  
+Log to the <b>console</b>, to a <b>file</b>, to a <b>remote service</b> or create a custom one.
+</p>
+</div>
 
+****
 
+## Bump to `v1.x`
+> Reasons of the bump were primarly design changes in the **API**, and the change in the formatting library, now: [strif](https://github.com/nombrekeff/strif)  
+> **!NOTICE!** Api not compatible with v0.x
 
-
-
-<!-- ### Loggers
-#### ConsoleLogger
-Logs to the console.
-* Extends from [Logger](#Logger)
-
-#### FileLogger
-Logs to one or more files, depending on configuration.
-* Extends from [Logger](#Logger)
-
-#### RemoteLogger
-Logs to some remote service.
-* Extends from [Logger](#Logger)
-
-#### Logger
-* .log(message: `string`, data: `any`, severity: [`Severity`](#Severity), channel: `string`)
-* .debug(message: `string`, data: `any`, channel: `string`) | Severity.DEBUG
-* .warning(message: `string`, data: `any`, channel: `string`) | Severity.WARNING
-* .alert(message: `string`, data: `any`, channel: `string`) | Severity.ALERT
-* .emergency(message: `string`, data: `any`, channel: `string`) | Severity.EMERGENCY
-* .error(message: `string`, data: `any`, channel: `string`) | Severity.ERROR
-* .info(message: `string`, data: `any`, channel: `string`) | Severity.INFO -->
+Hopefully the bump to version `v1.x` is an improvement over the old **API** an the general cohesion of the library, here are some features and changes:
+* Made a bit more straight forward
+* Made more comprensible
+* Made more composable
+* Better typing
