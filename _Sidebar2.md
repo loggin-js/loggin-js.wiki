@@ -1,4 +1,4 @@
-## `v1.x Wiki`
+## [`v1.x Wiki`](https://github.com/nombrekeff/loggin-js/wiki)
 
 ### Classes
 * [Log](/nombrekeff/logging-js/wiki/Log)
