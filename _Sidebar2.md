@@ -1,4 +1,4 @@
-## `Loggin'JS v1.x Wiki`
+## `v1.x Wiki`
 ### References
 * [Get Started](/nombrekeff/logging-js/wiki/Get-Started)
 * [Basic Usage](/nombrekeff/logging-js/wiki/Basic-Usage)
