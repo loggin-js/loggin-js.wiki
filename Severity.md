@@ -17,50 +17,54 @@ values.
     7         Debug:       debug-level messages
 ```
 
+### Importing
+```js
+let { Severity } = require('loggin-js');
+// Or
+let Severity = require('loggin-js/lib/severity');
+// Or
+let DEBUG = loggin.severity('debug');
+```
 
-First of all let me explain what exactly are **Severities** in **LoggingJS** apart of clasifing logs.
-* Internally they are used to output the corresponding logs that match that **Severity**. What do I mean? 
-  * Let's put this sample code:
-  ```js
-    const logging = require('logging-js');
-    const Severity = logging.Severity;
 
-    const logger = logging.getLogger({ 
-      level: Severity.INFO // Severity set to INFO<6> 
-    });
+### Interface
+```ts
+interface Severity {
+  constructor(level: number, name: string);
 
-    logger.info('info');       // Will be logged
-    logger.error('error');     // Will not be logged
-    logger.warning('warning'); // Will not be logged
-    logger.alert('alert');     // Will not be logged
-  ``` 
-  * First of all we get a logger with **Severity** `INFO` _(only `INFO` level logs will be output)_
-  * Then we dispatch some logs, only the `info` one will be output to the notifier(_in this case console_)
-  * If `level = Severity.ERROR` all the logs that match `ERROR` severity will be logged
-  * If `level = Severity.WARNING` all the logs that match `WARNING` severity will be logged
-  * But if its set to `level = Severity.DEBUG` it will log every severity
+  static get(level: any): Severity;
+  static fromInt(level: number): Severity;
+  static fromString(level: string): Severity;
 
-### Logging.Severity
-##### Signature
-  * constructor(`level:number, name:string, englobes? = [], fileLogginLevel?`)
-    * `level` **Number** - #required
-    * `name` **String** - #required
-    * `englobes` **String[]** - #optional - in development
-    * `fileLoggingLevel` ????
+  static EMERGENCY: Severity;
+  static ALERT: Severity;
+  static CRITICAL: Severity;
+  static ERROR: Severity;
+  static WARNING: Severity;
+  static NOTICE: Severity;
+  static INFO: Severity;
+  static DEBUG: Severity;
 
-##### Methods
-  * canLogSeverity(`severity:Severity`): `void`
-    * It can log if it englobes that Severity 
-  * getFileLoggingLevel(`severity`): `Severity`
-  * toString(): `String`
-  * valueOf(): `Number`
+  level: number;
+  name: string;
+  englobes: Severity[];
+  fileLogginLevel: string;
 
-##### Static Constants - Instances of `Logging.Severity`
-* `Logging.Severity.EMERGENCY`
-* `Logging.Severity.ALERT`
-* `Logging.Severity.CRITICAL`
-* `Logging.Severity.ERROR`
-* `Logging.Severity.WARNING`
-* `Logging.Severity.NOTICE`
-* `Logging.Severity.INFO`
-* `Logging.Severity.DEBUG`
+  /**
+   * Check wether this severity englobes `severity`
+   */
+  canLogSeverity(severity: Severity): boolean;
+
+  /**
+   * Returns string representation of this severity
+   */
+  toString(): string;
+
+  /**
+   * Returns int representation of this severity
+   */
+  toInt(): number;
+}
+
+```
+
