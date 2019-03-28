@@ -1,31 +1,158 @@
 ## Documentation for Logger
 <!-- ##### A set of premade Loggers -->
 
-The class in charge of managing the [severities](/nombrekeff/logging-js/wiki/Severity) and sending the logs to the [notifiers](/nombrekeff/logging-js/wiki/Notifier).  
-Also there are a set of existing loggert, they all extend from the **Logger** class, and are available from: `Logging.Loggers.Logger`.
+This is the main interface for logging, it can handle multiple [Notifiers](/Notifier) and manages [Logs](/Log) and [Severities](/Severity). This means when you log through a **Logger**, that it will filter logs by level and/or by additional options callbacks.
 
-### Logging.Loggers.Logger
-##### Signature
-  * constructor(`notifier, options?`)
-    * `notifier` [**Notifier**](/docs/Notifier.md) - #required
-    * `options?` **Object**
-      * `level:Severity`  
 
-##### Methods
-  * setLevel(`level:Severity`): self
-  * getLevel(): Severity
-  * setColor(`val:boolean`): self
-  * canLog(`level:Severity`): boolean
-  * log(`message, data?, severity?, channel?, time?, user?`): self
-    * `message:string`
-    * `data:any`
-    * `level:Severity` #defaults to [Severity](/docs/Severity.md).DEBUG
-    * `channel:number`
-    * `time:Date` #defaults to current date
-    * `user:string`
-  * debug(`message, data?, channel?`): self
-  * warning(`message, data?, channel?`): self
-  * alert(`message, data?, channel?`): self
-  * emergency(`message, data?, channel?`): self
-  * error(`message, data?, channel?`): self
-  * info(`message, data?, channel?`): self
+### Importing
+```js
+let { Logger } = require('loggin-js');
+// Or
+let Logger = require('loggin-js/lib/logger');
+```
+
+### Interface
+```ts
+export class Logger {
+  constructor(options: LoggerOptions);
+
+  static get(opts = 'default', args = {}): Logger;
+  static merge(loggers, opts = {}): Logger;
+
+  enabled(enabled?: boolean): this;
+  user(user?: string): this;
+  channel(channel?: boolean): this;
+  level(level?: number | string | Severity): this;
+  formatter(name?: SupportedFormatters): this;
+  color(enable: boolean): this;
+  lineNumbers(show: boolean): this;
+  canLog(severity: Severity): boolean;
+
+  notifier(...notifier: Notifiers.Notifier): this;
+  hasNotifier(name: string): boolean;
+  getNotifier(name: string): Notifiers.Notifier;
+  setNotifiers(notifiers: Notifiers.Notifier[]): this;
+
+  options: LoggerOptions;
+
+  /**
+   * Clone the logger
+   */
+  clone(options: LoggerOptions): Logger;
+
+  /**
+   * Alias for clone
+   */
+  fork(options: LoggerOptions): Logger;
+
+  /**
+   * Log a message to set notifier
+   * @param message - message to be logged
+   * @param data - some data to log
+   * @param options - overwrite options for that specific log
+   */
+  log(
+    message: string,
+    data?: any,
+    options?: LogOptions
+  ): this;
+
+  /**
+   * @description Logs with severity set to DEBUG
+   * @param message - message to be logged
+   * @param data - some data to log
+   * @param options - overwrite options for that specific log
+   */
+  debug(
+    message: string,
+    data?: any,
+    options?: LogOptions
+  ): this;
+
+  /**
+   * @description Logs with severity set to WARNING
+   * @param message - message to be logged
+   * @param data - some data to log
+   * @param options - overwrite options for that specific log
+   */
+  warning(
+    message: string,
+    data?: any,
+    options?: LogOptions
+  ): this;
+
+  /**
+   * @description Logs with severity set to EMERGENCY
+   * @param message - message to be logged
+   * @param data - some data to log
+   * @param options - overwrite options for that specific log
+   */
+  emergency(
+    message: string,
+    data?: any,
+    options?: LogOptions
+  ): this;
+
+  /**
+   * @description Logs with severity set to CRITICAL
+   * @param message - message to be logged
+   * @param data - some data to log
+   * @param options - overwrite options for that specific log
+   */
+  critical(
+    message: string,
+    data?: any,
+    options?: LogOptions
+  ): this;
+
+  /**
+   * @description Logs with severity set to ERROR
+   * @param message - message to be logged
+   * @param data - some data to log
+   * @param options - overwrite options for that specific log
+   */
+  error(
+    message: string,
+    data?: any,
+    options?: LogOptions
+  ): this;
+
+  /**
+   * @description Logs with severity set to NOTICE
+   * @param message - message to be logged
+   * @param data - some data to log
+   * @param options - overwrite options for that specific log
+   */
+  notice(
+    message: string,
+    data?: any,
+    options?: LogOptions
+  ): this;
+
+
+  /**
+   * @description Logs with severity set to INFO
+   * @param message - message to be logged
+   * @param data - some data to log
+   * @param options - overwrite options for that specific log
+   */
+  info(
+    message: string,
+    data?: any,
+    options?: LogOptions
+  ): this;
+
+  /**
+   * @description Logs with severity set to SILLY
+   * @param message - message to be logged
+   * @param data - some data to log
+   * @param options - overwrite options for that specific log
+   */
+  silly(
+    message: string,
+    data?: any,
+    options?: LogOptions
+  ): this;
+}
+
+```
