@@ -2,14 +2,28 @@ This document will try to explain how the formatting works inside of **Loggin'JS
 
 Internally **loggin-js** uses [strif](https://github.com/nombrekeff/strif) for template procesing, check it out for more details.  
 
-### Normal Usage Example  
-Create a formatter using the 'formatter' helper function, you can pass in a string representing a premade formatter:
-```js
-const formatter = loggin.formatter('minimal');
-logger.formatter(formatter);
+### Available formatters
+* short
+* medium 
+* long
+* detailed
+* minimal
+* default
 
-logger.debug('A cool message');
+### Usage Example  
+You can set a formatter in various ways, the easiest way would be to pass it in when creating the logger:
+```js
+let logger = loggin.logger({ formatter: 'minimal' })
 ```
+If you want to modify or get a hand on the formatter instance you can create it with the `loggin.formatter(name)` helper function:
+```js
+let minimal = loggin.formatter('minimal');
+let logger = loggin.logger({ formatter: minimal });
+// Or set it after creating the logger
+logger.formatter(minimal);
+
+```
+
 **Should output:**  
 ```zsh
 $ example.js - A cool message
