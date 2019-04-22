@@ -16,4 +16,5 @@
 * [`.pipe`](Helpers#pipe)
 
 ### Examples
+* [Create Notifiers](/nombrekeff/logging-js/wiki/Create-Notifiers)
 * [Examples](/nombrekeff/logging-js/wiki/Examples)
