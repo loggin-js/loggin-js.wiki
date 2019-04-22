@@ -1,7 +1,9 @@
 ## Documentation for Loggin' JS Notifier
 This class is in charge of formatting the log through a [Formatter](/Formatter) and outputting through some channel i.e. `stdout`, `file`, `http`, etc...
 
-> You can use a set of [premade](#available-premade-notifiers) notifiers or create a [custom](Create-Notifiers) one.
+****
+> **You can use a set of [premade](#available-premade-notifiers) notifiers or create a [custom](Create-Notifiers) one.**
+****
 
 ### Importing
 ```js
