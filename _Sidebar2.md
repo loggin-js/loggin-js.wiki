@@ -15,6 +15,10 @@
 * [`.formatter`](Helpers#formatter)
 * [`.pipe`](Helpers#pipe)
 
+### Guides
+* [Plugins](/nombrekeff/logging-js/wiki/Plugins)
+
+
 ### Examples
 * [Create Notifiers](/nombrekeff/logging-js/wiki/Create-Notifiers)
 * [Examples](/nombrekeff/logging-js/wiki/Examples)
