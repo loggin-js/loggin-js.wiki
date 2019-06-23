@@ -10,7 +10,6 @@ let Log = require('loggin-js/lib/log');
 ### Interface
 ```ts
 export interface Log {
-  
   constructor(message:string, data:any, level: loggin.Severity, channel: string, time: Date, user: string)
 
   message: string;
@@ -20,18 +19,5 @@ export interface Log {
   levelStr: string;
   time: number | Date;
   user: string;
-
-  /**
-   * This is kinda weird, need to refactor, PR's welcome
-   */
-  replaceables: [{ regexp: RegExp, fn: (str: string) => string }];
-
-  /**
-   * Colors logs, predefined segments will be colored as well as anything matching `<%gTEXT>` where `g` is the color of the segment 
-   * Check the wiki for more info on formating
-   * @param str 
-   */
-  colored(str): string;
-  format(formatter: Formatter): string;
 }
 ```
