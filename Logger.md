@@ -1,7 +1,13 @@
-## Documentation for Logger
-<!-- ##### A set of premade Loggers -->
+## Documentation for `loggin.Logger`
+This document will explain how the Logger class works, how to use it and how to extend it!
 
-This is the main interface for logging, it can handle multiple [Notifiers](/Notifier) and manages [Logs](/Log) and [Severities](/Severity). This means when you log through a **Logger**, that it will filter logs by level and/or by additional options callbacks.
+Logger is the most important class/object in Loggin'JS as it's the primary interface used, you configure and log through this class.
+
+Loggers can have multiple [Notifiers](/Notifier) which are the things in charge of **"notifying"** the [Logs](/Log) to some output channel, _i.e: to the console, to a file, etc..._. Check the available pre-made Notifiers for the complete list, or if you don't find the one you need you can create a custom one!!.
+
+Each logger has what is called a [Severities](/Severity), used for filtering logs, and outputting the ones that match the current **Severity**, by default it uses the loggin priority level from standard **RFC3164**, Loggin'JS does not have any other level options available for now, but could be implemented really easily, check the [plugins](https://github.com/nombrekeff/logging-js/wiki/Plugins) page for more info :)
+
+
 
 
 ### Importing
@@ -16,24 +22,47 @@ let Logger = require('loggin-js/lib/logger');
 export class Logger {
   constructor(options: LoggerOptions);
 
-  static get(opts = 'default', args = {}): Logger;
-  static merge(loggers, opts = {}): Logger;
+  /**
+   * Get a logger from the registered ones
+   */
+  static get(opts: string, args: any): Logger;
+  static merge(loggers, opts: any): Logger;
+
+  /**
+   * Searches and tries to find a formatter
+   */
+  static search(value: any): Notifier;
+
+  /**
+   * Register a new Notifier, can then be used as any other Notifier
+   * 
+   * @example
+   * Notifier.register('CUSTOM', class {});
+   * ...
+   * 
+   * logger.notifier('CUSTOM');
+   * logger.notifier(notifier.CUSTOM);
+   * logger.notifier(notifier.get('CUSTOM'));
+   */
+  static register(name: string, ctor: Function);
 
   enabled(enabled?: boolean): this;
+
   user(user?: string): this;
   channel(channel?: boolean): this;
   level(level?: number | string | Severity): this;
   formatter(name?: SupportedFormatters): this;
   color(enable: boolean): this;
   lineNumbers(show: boolean): this;
+
   canLog(severity: Severity): boolean;
 
-  notifier(...notifier: Notifiers.Notifier): this;
+  notifier(...notifier: Notifier[]): this;
   hasNotifier(name: string): boolean;
-  getNotifier(name: string): Notifiers.Notifier;
-  setNotifiers(notifiers: Notifiers.Notifier[]): this;
+  getNotifier(name: string): Notifier;
+  setNotifiers(notifiers: Notifier[]): this;
 
-  options: LoggerOptions;
+  _options: LoggerOptions;
 
   /**
    * Clone the logger
@@ -153,6 +182,6 @@ export class Logger {
     data?: any,
     options?: LogOptions
   ): this;
-}
 
+}
 ```
