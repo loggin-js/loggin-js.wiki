@@ -29,9 +29,9 @@ export class Logger {
   static merge(loggers, opts: any): Logger;
 
   /**
-   * Searches and tries to find a formatter
+   * Searches and tries to find a logger
    */
-  static search(value: any): Notifier;
+  static search(value: any): Logger;
 
  /**
    * Register a new Logger, with a default Notifier attached, can then be used as any other Logger
