@@ -15,7 +15,7 @@
 * [`.formatter`](Helpers#formatter)
 * [`.pipe`](Helpers#pipe)
 
-### Guides
+### [Guides](Guides)
 * [Plugins](Plugins)
 * [Formatting](Formatting)
 
