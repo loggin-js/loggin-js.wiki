@@ -9,6 +9,7 @@ Internally **loggin-js** uses [strif](https://github.com/nombrekeff/strif) for t
 * detailed
 * minimal
 * default
+* json
 
 ### Usage Example  
 You can set a formatter in various ways, the easiest way would be to pass it in when creating the logger:
