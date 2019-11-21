@@ -238,3 +238,18 @@ logger.error('Not so good, eh?', null, { channel: 'other-channel' });
 > **NOTE:** `preNotify` is called before `ignore`, and before propagating the log to Notifiers.  
 > **NOTE:** `preNotify` allows modification of the log.
 
+[docs:severity]: https://github.com/loggin-js/loggin-js/wiki/Severity
+[docs:notifier]: https://github.com/loggin-js/loggin-js/wiki/Notifier
+[docs:formatter]: https://github.com/loggin-js/loggin-js/wiki/Formatter
+[docs:formatting]: https://github.com/loggin-js/loggin-js/wiki/Formatter
+[docs:log]: https://github.com/loggin-js/loggin-js/wiki/Log
+[docs:Logger]: https://github.com/loggin-js/loggin-js/wiki/Logger
+[docs:channel]: https://github.com/loggin-js/loggin-js/wiki/Logger#channel
+[docs:logger-options]: https://github.com/loggin-js/loggin-js/wiki/Logger#options
+[docs:helper:logger]: https://github.com/loggin-js/loggin-js/wiki/Helpers#logger
+[docs:helper:notifier]: https://github.com/loggin-js/loggin-js/wiki/Helper#notifier
+[docs:helper:formatter]: https://github.com/loggin-js/loggin-js/wiki/Helper#formatter
+[docs:helper:severity]: https://github.com/loggin-js/loggin-js/wiki/Helper#severity
+[docs:customizing]: https://github.com/loggin-js/loggin-js/wiki/logger#customizing
+[docs:premades]: https://github.com/loggin-js/loggin-js/wiki/premades
+[docs:plugins]: https://github.com/loggin-js/loggin-js/wiki/Plugins
