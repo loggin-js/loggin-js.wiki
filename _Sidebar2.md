@@ -18,6 +18,7 @@
 ### [Guides](Guides)
 * [Plugins](Plugins)
 * [Formatting](Formatting)
+* [Migrating to v1.x](https://github.com/loggin-js/loggin-js/wiki/Migrating-to-%60v1.x%60)
 
 ### Examples
 * [Create Notifiers](Create-Notifiers)
