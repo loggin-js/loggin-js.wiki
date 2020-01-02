@@ -38,6 +38,7 @@ interface Notifier {
 There are a couple of premade notifiers for you to use, you can instantiate them directly or use the `loggin.notifier(name: string, options)` method **recomended**:  
 * [ConsoleNotifier](ConsoleNotifier)
 * [FileNotifier](FileNotifier)
-* [RemoteNotifer](RemoteNotifer)
+* [RemoteNotifer](RemoteNotifier) `renamed to HttpNotifier`
+* [HttpNotifier](HttpNotifier)
 * [MemoryNotifier](MemoryNotifier)
 
