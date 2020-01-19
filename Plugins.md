@@ -1,6 +1,6 @@
 Version `v1.1.0` added the support for creating plugins (fairly simple at the moment), but will be improving over time.
 
-The first important thing to take into account is that every entity is pluginizable apart from the **Pipe** and **Log**. 
+Every entity is pluginizable apart from the **Pipe** and **Log**. 
 
 Here is a little overview of what that means:
 ```js
@@ -8,6 +8,7 @@ Here is a little overview of what that means:
 const { Severity, severity } = require('loggin-js');
 Severity.register(10, 'CUSTOM');
 
+// It can then be used as follows
 Severity.get(10);
 Severity.get('CUSTOM');
 Severity.CUSTOM;
