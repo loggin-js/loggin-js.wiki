@@ -2,9 +2,9 @@
 A list of some usage examples 
 
 ### Examples
-* [Basic Example](/nombrekeff/logging-js/blob/master/examples/basic-example.js)
-* [Only log one severity](/nombrekeff/logging-js/blob/master/examples/log-info.js)
-* [Logging to a file](/nombrekeff/logging-js/blob/master/examples/file-logging.js)
-* [Logging Remotely](/nombrekeff/logging-js/blob/master/examples/remote-logger.js)
-* [Custom Logger](/nombrekeff/logging-js/blob/master/examples/custom-logger)
 
+* [Basic Example](https://runkit.com/nombrekeff/loggin-js-demo-1)
+* [File Notifier](https://runkit.com/nombrekeff/loggin-js-file-notifier)
+* [Multiple Notifiers](https://runkit.com/nombrekeff/multiple-notifiers)
+* [Http Notifier](https://runkit.com/nombrekeff/loggin-js-remote-notifier)
+You can also check the [`examples`](/nombrekeff/logging-js/blob/master/examples) folder for more examples.
