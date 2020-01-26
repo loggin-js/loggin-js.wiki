@@ -8,32 +8,29 @@ const loggin = require('loggin-js');
 loggin.debug('Check this log out!!', { foo: 'var' }, { channel: 'Wabalabadubdub!' });
 ```
 
-
 ### Creating Custom Loggers
 You can create a logger that's based on custom arguments by using the `.logger` function.  
 
-By default if **no arguments** are passed, it will return a logger with a **console notifier** attached, and a level of **DEBUG** _(see [here][docs:severity] for more info)_, this means it will output all logs to the console.
+By default if **no arguments** are passed, it will return a logger with a **console notifier** attached, and a level of **DEBUG** _(see [here][docs:severity] for more info)_, this means it will output **all logs** to the console.
 ```js
 const loggin = require('loggin-js');
 loggin.logger();
 ```
 
-You can also pass in a **string** representing the name of a [premade logger][docs:premades],  
-for example the following code will return a logger with a **file** notifier attached instead:
+You can also pass in a **string** representing the name of a [premade logger][docs:premades], for example the following code will return a logger with a **file** notifier attached instead:
 ```js
 loggin.logger('file');
-loggin.logger('file', { /* opts */ });
+loggin.logger('http', { /* opts */ });
 ```
 
-Alternatively you can pass in an **object** with a set of options to generate a logger,  
-this example will return a logger with two notifers and set to level **INFO**:
+Alternatively, you can pass in an **object** with a set of options to generate a logger, this example will return a logger with two notifiers _(file & console)_ and set to level `error` **strict**, this means it will **only output** the exact level of `error`:
 ```js
 loggin.logger({
-  level: 'INFO',
+  level: severity('error', { strict: true }),
   notifiers: [fileNotifier, consoleNotifier]
 });
 ```
-> **Notice** you can add, remove and change the notifiers after creating them.  
+> **Notice:** you can add, remove and change the notifiers after creating them.  
 > See [here](#adding-notifiers) for info on creating notifiers.
 
 See [here]() for docs for options and premades.
@@ -78,7 +75,7 @@ const formatter = loggin.formatter('json');
 You can also specify one or more [**notifiers**][docs:notifier], which could log to a **file**, 
 to the **console**, to a remote service or some other custom notifier.
 
-The **easiest** way of creating a logger is by using the `.notifier` function:
+The **easiest** way of creating a notifier is by using the `.notifier` function:
 ```js
 const consoleNotif = loggin.notifier('console', { level: 'debug' });
 consoleNotif.color(true);
@@ -133,7 +130,7 @@ logger
 logger.debug('A cool message');
 ```
 ****
-> ### ! NOTICE !
+> ### !NOTICE!
 > Remember that all **Logger** configuration methods propagate to all the **Notifiers** that they have.
 > If you just want to affect one notifier, you must have created that notifier yourself, and passed it into the logger.
 ****
@@ -163,7 +160,7 @@ You can create you own **Notifiers**, **Formatters**, **Loggers**, etc... see [h
 ### Ignoring Logs
 If you want more control over which logs are output, you can pass in a `ignore` function to the logger options.  
 If passed, the `ignore` function will be called **before** each log is propagated to the Notifiers.  
-`Ignore` will be called with the `log` as first argument, and the selected `notifier` as second argument. _If more than one notifier is set, the function will be called for each notifier_ 
+`Ignore` will be called with the `log` as the first argument, and the selected `notifier` as the second argument. _If more than one notifier is set, the function will be called for each notifier_ 
 
 ```js
   let logger = loggin.logger({
