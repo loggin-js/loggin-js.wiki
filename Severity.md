@@ -19,11 +19,19 @@ values.
 
 ### Importing
 ```js
-let { Severity } = require('loggin-js');
-// Or
-let Severity = require('loggin-js/lib/severity');
-// Or
-let DEBUG = loggin.severity('debug');
+const { Severity } = require('loggin-js');
+const Severity = require('loggin-js/lib/severity');
+```
+
+### Usage
+```js
+const { Severity } = require('loggin-js');
+
+const debug = Severity.get('debug'); // This will follow standard RFC3164, mentioned above
+const debug = Severity.get('debug', 
+                  { strict: true }); // This will only output exact level match `debug === debug`
+
+logger.level(debug);
 ```
 
 
@@ -32,7 +40,7 @@ let DEBUG = loggin.severity('debug');
 interface Severity {
   constructor(level: number, name: string);
 
-  static get(level: any): Severity;
+  static get(level: any, { strict: boolean }): Severity;
   static fromInt(level: number): Severity;
   static fromString(level: string): Severity;
 
@@ -47,13 +55,14 @@ interface Severity {
 
   level: number;
   name: string;
-  englobes: Severity[];
+  strict: boolean;
+  
   fileLogginLevel: string;
 
   /**
-   * Check wether this severity englobes `severity`
+   * Check wether this severity can log other severity
    */
-  canLogSeverity(severity: Severity): boolean;
+  canLog(severity: Severity): boolean;
 
   /**
    * Returns string representation of this severity
