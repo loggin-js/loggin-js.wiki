@@ -52,6 +52,7 @@ interface Severity {
   static NOTICE: Severity;
   static INFO: Severity;
   static DEBUG: Severity;
+  static DEFAULT: Severity = Severity.DEBUG;
 
   level: number;
   name: string;
@@ -60,7 +61,7 @@ interface Severity {
   fileLogginLevel: string;
 
   /**
-   * Check wether this severity can log other severity
+   * Check whether this severity can log other severity
    */
   canLog(severity: Severity): boolean;
 
