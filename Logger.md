@@ -97,6 +97,15 @@ export class Logger {
   ): this;
 
   /**
+   * @alias for debug
+   */
+  default(
+    message: string,
+    data?: any,
+    options?: LogOptions
+  ): this;
+
+  /**
    * @description Logs with severity set to WARNING
    * @param message - message to be logged
    * @param data - some data to log
